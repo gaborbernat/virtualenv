@@ -445,11 +445,11 @@ _PRINTF_E_ACUTE: Final[str] = "\"$(unset -f printf 2>/dev/null || :; \\printf '%
     [
         pytest.param("", "''", id="empty"),
         pytest.param("venv", "'venv'", id="plain"),
-        pytest.param("=zsh", "'=zsh'", id="equals-leading"),
+        pytest.param("=zsh", "'=zsh'", id="equals-command"),
         pytest.param("a:=zsh", "'a:=zsh'", id="equals-after-colon"),
         pytest.param("it's", "'it'\"'\"'s'", id="single-quote"),
         pytest.param("=é", f"'='{_PRINTF_E_ACUTE}", id="equals-then-unicode"),
-        pytest.param("é:=zsh", f"{_PRINTF_E_ACUTE}':=zsh'", id="unicode-then-equals"),
+        pytest.param("é:=zsh", f"{_PRINTF_E_ACUTE}':=zsh'", id="unicode-then-colon-equals"),
     ],
 )
 def test_bash_quote_leaves_no_bare_word(value: str, expected: str) -> None:
